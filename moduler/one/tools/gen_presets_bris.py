@@ -20,7 +20,9 @@ ljud_h = open(os.path.join(motor, "motorer", "bris", "bris_ljud.h"), encoding="u
 
 # keepOnPreset står säkrast i bris_ljud.h (C++-motorn): {"vol", "Volume", 0.0, 1.0, 0.7, false, true}
 keep = set(re.findall(r'\{"(\w+)",\s*"[^"]*",\s*[-\d.]+,\s*[-\d.]+,\s*[-\d.]+,\s*(?:true|false),\s*true\}', ljud_h))
-params = [p for p in js["params"] if p["id"] not in js.get("uiOnly", [])]
+# modulationsmatrisen (BRIS Advanced MOD) finns inte på FM-1: dess parametrar hoppas över (minnet), ljuden använder dem inte
+mod = set(js.get("modMatrix", {}).get("params", []))
+params = [p for p in js["params"] if p["id"] not in js.get("uiOnly", []) and p["id"] not in mod]
 ids = [p["id"] for p in params]
 
 
